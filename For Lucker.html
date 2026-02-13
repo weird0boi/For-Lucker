@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Valentine's Message 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float-up 8s infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #c0392b;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #c0392b;
+        }
+
+        /* Memory Game Styles */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: #2ecc71;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        /* Catch Hearts Game */
+        .game-area {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .basket {
+            position: absolute;
+            bottom: 10px;
+            width: 60px;
+            height: 60px;
+            font-size: 40px;
+            transition: left 0.1s linear;
+            cursor: grab;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 30px;
+            top: -40px;
+            animation: fall linear;
+        }
+
+        @keyframes fall {
+            to {
+                top: 100%;
+            }
+        }
+
+        .score-display {
+            font-size: 1.5em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        /* Final Question Styles */
+        .question-container {
+            margin-top: 30px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-size: 1.3em;
+            padding: 18px 50px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #c0392b;
+            font-size: 1.1em;
+            padding: 15px 40px;
+            position: relative;
+        }
+
+        .emoji-big {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Mail Envelope Styles */
+        .mail-container {
+            margin: 30px auto;
+            cursor: pointer;
+            max-width: 200px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 180px;
+            height: 120px;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border: 3px solid #e74c3c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 90px solid transparent;
+            border-right: 90px solid transparent;
+            border-top: 60px solid #e74c3c;
+            z-index: 2;
+            transform-origin: top center;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Love Letter Styles */
+        .love-letter {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid #e74c3c;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+            animation: letterSlideIn 0.8s ease-out;
+        }
+
+        @keyframes letterSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .love-letter p {
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .love-message {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 3px solid #e74c3c;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+            
+            .memory-game {
+                gap: 8px;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcomeScreen">
+            <div class="card">
+                <h1>💝 Hi Lucker 💝</h1>
+                <p style="font-size: 1.2em; margin: 30px 0;">I made something special for you...</p>
+                <p>Before I ask you an important question, let's have a little fun! 🎮</p>
+                <button class="btn btn-primary" onclick="startGames()">Let's Play! ✨</button>
+            </div>
+        </div>
+
+        <!-- Memory Game Screen -->
+        <div class="screen" id="memoryScreen">
+            <div class="card">
+                <h2>💕 Memory Match 💕</h2>
+                <p>Match all the pairs to continue!</p>
+                <div class="score-display">Pairs Found: <span id="pairsFound">0</span>/8</div>
+                <div class="memory-game" id="memoryGame"></div>
+            </div>
+        </div>
+
+        <!-- Catch Hearts Game Screen -->
+        <div class="screen" id="catchScreen">
+            <div class="card">
+                <h2>💗 Catch My Hearts 💗</h2>
+                <p>Catch 15 hearts to continue!</p>
+                <div class="score-display">Hearts Caught: <span id="heartsCaught">0</span>/15</div>
+                <div class="game-area" id="gameArea">
+                    <div class="basket" id="basket">🧺</div>
+                </div>
+                <p style="font-size: 0.9em; color: #888;">Touch and drag the basket to catch hearts!</p>
+            </div>
+        </div>
+
+        <!-- The Question Screen -->
+        <div class="screen" id="questionScreen">
+            <div class="card">
+                <h1>💖 Lucker 💖</h1>
+                <div class="love-message">
+                    <p style="color: #c0392b; font-weight: bold;">I know things have been complicated between us, and I respect whatever you decide...</p>
+                    <p>But my heart wanted to ask you one question this Valentine's Day:</p>
+                </div>
+                <div class="emoji-big">💝</div>
+                <h2 style="font-size: 1.8em; margin: 20px 0;">Will you be my Valentine?</h2>
+                <div class="question-container">
+                    <button class="btn btn-yes" onclick="handleYes()">Yes! 💕</button>
+                    <button class="btn btn-no" id="noBtn" onclick="handleNo()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Screen (if they click No) -->
+        <div class="screen" id="confirmScreen">
+            <div class="card">
+                <div class="emoji-big">🥺</div>
+                <h2>Are you absolutely sure?</h2>
+                <p>I understand if your answer is no, and I'll respect that. I just want you to be certain about your choice.</p>
+                <p style="font-weight: bold; color: #c0392b;">What does your heart truly say?</p>
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-yes" onclick="handleYes()">Actually... Yes! 💕</button>
+                    <button class="btn btn-secondary" onclick="handleFinalNo()">I'm sure - No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yes Response Screen -->
+        <div class="screen" id="yesScreen">
+            <div class="card">
+                <div class="emoji-big">🎉💕🎉</div>
+                <h1>You made me so happy! 💖</h1>
+                <p style="font-size: 1.3em; font-weight: bold; color: #e74c3c;">Happy Valentine's Day, Lucker! 🌹</p>
+                <p>I have something special for you...</p>
+                <div class="mail-container" id="mailContainer" onclick="openLetter()">
+                    <div class="envelope" id="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">💌</div>
+                    </div>
+                    <p style="font-size: 0.9em; color: #888; margin-top: 15px;">Tap to open 💕</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Love Letter Screen -->
+        <div class="screen" id="letterScreen">
+            <div class="card">
+                <div class="love-letter">
+                    <h2 style="color: #e74c3c; margin-bottom: 20px;">My Dearest Lucker 💕</h2>
+                    <p style="text-align: left; line-height: 1.8;">
+                        You saying yes just made this the best Valentine's Day ever! 💝
+                    </p>
+                    <p style="text-align: left; line-height: 1.8;">
+                        I know the distance between us isn't easy, and I know we've had our challenges. But every moment with you, even from far away, has been worth it.
+                    </p>
+                    <p style="text-align: left; line-height: 1.8;">
+                        You make me laugh when I'm sad, you listen when I need to talk, and you make me feel like I matter. That's not something I take for granted.
+                    </p>
+                    <p style="text-align: left; line-height: 1.8;">
+                        This Valentine's Day, I want you to know: I choose you. I choose us. And I'm so grateful that you chose me too.
+                    </p>
+                    <p style="text-align: left; line-height: 1.8; font-weight: bold; color: #c0392b; margin-top: 25px;">
+                        Here's to us, to new beginnings, and to making this work - one day at a time. 🌹
+                    </p>
+                    <p style="text-align: center; font-size: 1.3em; color: #e74c3c; margin-top: 30px;">
+                        Forever yours,<br>
+                        Your Valentine 💖
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Response Screen -->
+        <div class="screen" id="noScreen">
+            <div class="card">
+                <div class="emoji-big" style="animation: none;">💔</div>
+                <h2>I understand.</h2>
+                <p>Thank you for being honest with me. I respect your decision, even though it hurts.</p>
+                <p style="font-weight: bold; color: #c0392b;">I'll always care about you, and I hope you find happiness. 🌹</p>
+                <p style="font-size: 0.9em; color: #888; margin-top: 30px;">Take care of yourself, Lucker. 💙</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartSymbols = ['💕', '💖', '💗', '💝', '💘', '❤️', '💓', '💞'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startGames() {
+            showScreen('memoryScreen');
+            initMemoryGame();
+        }
+
+        // Memory Game
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        function initMemoryGame() {
+            const symbols = ['💕', '💖', '💗', '💝', '💘', '❤️', '💓', '💞'];
+            memoryCards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            
+            const gameContainer = document.getElementById('memoryGame');
+            gameContainer.innerHTML = '';
+            
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.innerHTML = '❓';
+                card.addEventListener('click', flipCard);
+                gameContainer.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length >= 2 || this.classList.contains('flipped') || this.classList.contains('matched')) {
+                return;
+            }
+
+            this.classList.add('flipped');
+            this.innerHTML = this.dataset.symbol;
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                setTimeout(checkMatch, 600);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.symbol === card2.dataset.symbol) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('pairsFound').textContent = matchedPairs;
+                
+                if (matchedPairs === 8) {
+                    setTimeout(() => {
+                        showScreen('catchScreen');
+                        initCatchGame();
+                    }, 1000);
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.innerHTML = '❓';
+                card2.innerHTML = '❓';
+            }
+            
+            flippedCards = [];
+        }
+
+        // Catch Hearts Game
+        let heartsCaught = 0;
+        let gameInterval;
+        let fallingHearts = [];
+
+        function initCatchGame() {
+            heartsCaught = 0;
+            document.getElementById('heartsCaught').textContent = heartsCaught;
+            
+            const basket = document.getElementById('basket');
+            const gameArea = document.getElementById('gameArea');
+            
+            // Touch controls
+            let isDragging = false;
+            
+            basket.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                e.preventDefault();
+            });
+            
+            document.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    const touch = e.touches[0];
+                    const gameRect = gameArea.getBoundingClientRect();
+                    let x = touch.clientX - gameRect.left - 30;
+                    x = Math.max(0, Math.min(x, gameRect.width - 60));
+                    basket.style.left = x + 'px';
+                    e.preventDefault();
+                }
+            });
+            
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+            
+            // Mouse controls for desktop
+            gameArea.addEventListener('mousemove', (e) => {
+                const gameRect = gameArea.getBoundingClientRect();
+                let x = e.clientX - gameRect.left - 30;
+                x = Math.max(0, Math.min(x, gameRect.width - 60));
+                basket.style.left = x + 'px';
+            });
+            
+            startHeartFall();
+        }
+
+        function startHeartFall() {
+            gameInterval = setInterval(() => {
+                if (heartsCaught >= 15) {
+                    clearInterval(gameInterval);
+                    setTimeout(() => showScreen('questionScreen'), 1000);
+                    return;
+                }
+                
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * (document.getElementById('gameArea').offsetWidth - 30) + 'px';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                document.getElementById('gameArea').appendChild(heart);
+                
+                checkCollision(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }, 800);
+        }
+
+        function checkCollision(heart) {
+            const checkInterval = setInterval(() => {
+                const heartRect = heart.getBoundingClientRect();
+                const basketRect = document.getElementById('basket').getBoundingClientRect();
+                
+                if (
+                    heartRect.bottom >= basketRect.top &&
+                    heartRect.top <= basketRect.bottom &&
+                    heartRect.right >= basketRect.left &&
+                    heartRect.left <= basketRect.right
+                ) {
+                    heart.remove();
+                    heartsCaught++;
+                    document.getElementById('heartsCaught').textContent = heartsCaught;
+                    clearInterval(checkInterval);
+                }
+                
+                if (heartRect.top > window.innerHeight) {
+                    clearInterval(checkInterval);
+                }
+            }, 50);
+        }
+
+        function handleNo() {
+            showScreen('confirmScreen');
+        }
+
+        function handleYes() {
+            showScreen('yesScreen');
+        }
+
+        function handleFinalNo() {
+            showScreen('noScreen');
+        }
+
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            envelope.classList.add('opening');
+            
+            setTimeout(() => {
+                showScreen('letterScreen');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
